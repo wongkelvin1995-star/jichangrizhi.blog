@@ -39,7 +39,7 @@ const isPathActive = (path: string) => {
   <div class="container header-container">
     <!-- Brand Logo -->
     <div class="header-brand-wrap">
-      <a href="/" class="brand-link" aria-label="返回 2027 机场日志首页">
+      <a href="/" class="brand-link" aria-label="返回 2026 机场日志首页">
         <div class="brand-logo-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z" fill="currentColor"/>
@@ -711,9 +711,17 @@ const isPathActive = (path: string) => {
     color: #FFFFFF !important;
   }
 
-  @media (max-width: 1240px) and (min-width: 991px) {
+  @media (max-width: 1290px) and (min-width: 1081px) {
+    .brand-name-en,
+    .brand-edition-tag {
+      display: none;
+    }
+    .nav-item {
+      padding: 6px 8px;
+      font-size: 0.84rem;
+    }
     .header-search-wrapper {
-      width: 190px;
+      width: 160px;
     }
     .header-personal-btn {
       padding: 6px 10px;
@@ -723,7 +731,7 @@ const isPathActive = (path: string) => {
     }
   }
 
-  @media (max-width: 990px) {
+  @media (max-width: 1080px) {
     .header-nav {
       display: none;
     }
@@ -745,6 +753,38 @@ const isPathActive = (path: string) => {
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .header-brand {
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .brand-logo-icon {
+      width: 32px;
+      height: 32px;
+    }
+    .brand-name-en,
+    .brand-edition-tag {
+      display: none;
+    }
+    .brand-link {
+      gap: 8px;
+    }
+    .brand-name-zh {
+      font-size: 0.96rem;
+    }
+    .header-actions {
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .mobile-personal-btn,
+    .mobile-search-toggle,
+    .mobile-menu-toggle {
+      width: 32px;
+      height: 32px;
+      padding: 4px;
     }
   }
 </style>

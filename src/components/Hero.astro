@@ -3,7 +3,30 @@ interface Props {
   brandCount: number;
 }
 
-const { brandCount = 17 } = Astro.props;
+const { brandCount } = Astro.props;
+
+const quickNavTags = [
+  { label: '今日机场排名', href: '#airport-ranking', priority: true },
+  { label: '核心推荐 TOP 5', href: '#top5', priority: true },
+  { label: '动态排行榜', href: '#dynamic-ranking', priority: true },
+  { label: '全部机场品牌', href: '#directory', priority: true },
+  { label: '机场品牌档案', href: '#airports', priority: true },
+  { label: '套餐价格比较', href: '#plans-overview', priority: true },
+  { label: '机场优惠信息', href: '#ranking-changes', priority: false },
+  { label: '节点测速记录', href: '#speed-tests', priority: true },
+  { label: '节点地区分布', href: '#nodes-overview', priority: false },
+  { label: '网络稳定性', href: '#speed-tests', priority: false },
+  { label: '今日排名变化', href: '#ranking-changes', priority: false },
+  { label: '历史排名趋势', href: '#ranking-history', priority: true },
+  { label: '最近七日排名', href: '#ranking-history', priority: false },
+  { label: '排名评分标准', href: '#scoring-rules', priority: false },
+  { label: '最新网络状态', href: '#ranking-changes', priority: false },
+  { label: '客户端支持', href: '#guide-clients', priority: false },
+  { label: '使用指南', href: '#guide', priority: false },
+  { label: '最新文章', href: '#articles', priority: false },
+  { label: '常见问题', href: '#ranking-faq', priority: false },
+  { label: '关于机场日志', href: '#about', priority: false }
+];
 ---
 
 <section class="hero-section" id="hero">
@@ -20,29 +43,29 @@ const { brandCount = 17 } = Astro.props;
       <div class="hero-badge-wrap">
         <span class="hero-version-pill">
           <span class="pill-dot"></span>
-          JICHANGRIZHI · Daily Ranking Intelligence PRO
+          JICHANGRIZHI · 每日机场排名观察（共收录 {brandCount} 家品牌）
         </span>
       </div>
 
       <h1 class="hero-title">
         2026机场排名与每日动态排行榜
-        <span class="hero-subtitle-block">2027 机场日志｜每日更新主流机场推荐、套餐价格与实测表现</span>
+        <span class="hero-subtitle-block">机场日志｜每日机场推荐、套餐价格与网络实测</span>
       </h1>
 
       <p class="hero-description">
-        机场日志提供 2026 机场排名、每日机场排行榜、机场套餐价格比较、节点测速记录及历史排名变化，结合实际网络表现与 20 家主流品牌资料，持续更新推荐信息。
+        机场日志专注于2026机场排名、每日动态排行榜、机场套餐价格比较、节点测速及历史排名变化，结合主流机场品牌资料与实际网络表现，持续整理机场选购参考、网络状态及综合排名信息。
       </p>
 
       <div class="hero-cta-group">
         <a href="#airport-ranking" class="btn btn-primary btn-hero-lg">
-          查看 2026 机场排名 TOP 20
+          查看2026机场排名 TOP 20
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
         </a>
         <a href="#airports" class="btn btn-secondary btn-hero-lg">
-          探索机场档案 ({brandCount}家品牌)
+          探索机场品牌档案
         </a>
       </div>
 
@@ -67,6 +90,24 @@ const { brandCount = 17 } = Astro.props;
         </div>
         <div id="heroSearchResults" class="hero-search-dropdown" style="display: none;"></div>
       </div>
+
+      <!-- Quick Access Text Navigation -->
+      <nav class="quick-nav-wrap" aria-label="快速查阅导航">
+        <div class="quick-nav-header">
+          <span class="qn-title">快速查阅 · QUICK NAVIGATION</span>
+        </div>
+        <div class="quick-nav-tags" id="quickNavTags">
+          {quickNavTags.map((tag, idx) => (
+            <a
+              href={tag.href}
+              class={`qn-tag ${tag.priority ? 'is-priority' : ''} ${idx === 0 ? 'active' : ''}`}
+              data-target-id={tag.href.slice(1)}
+            >
+              {tag.label}
+            </a>
+          ))}
+        </div>
+      </nav>
     </div>
   </div>
 </section>
@@ -74,7 +115,7 @@ const { brandCount = 17 } = Astro.props;
 <style>
   .hero-section {
     position: relative;
-    padding: 68px 0 60px 0;
+    padding: 44px 0 36px 0;
     overflow: hidden;
     background: linear-gradient(180deg, rgba(240, 246, 255, 0.72) 0%, rgba(247, 250, 255, 0.45) 100%);
     border-bottom: 1px solid var(--color-border);
@@ -149,7 +190,7 @@ const { brandCount = 17 } = Astro.props;
   }
 
   .hero-content {
-    max-width: 820px;
+    max-width: 980px;
     margin: 0 auto;
     text-align: center;
   }
@@ -304,6 +345,76 @@ const { brandCount = 17 } = Astro.props;
     text-align: left;
     padding: 8px 0;
   }
+
+  /* Quick Access Text Navigation (Enterprise Tag System) */
+  .quick-nav-wrap {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(214, 225, 241, 0.7);
+    text-align: center;
+  }
+
+  .quick-nav-header {
+    margin-bottom: 10px;
+  }
+
+  .qn-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #64748B;
+  }
+
+  .quick-nav-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 10px;
+  }
+
+  .qn-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    background: #FFFFFF;
+    border: 1px solid #D6E1F1;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #334155;
+    text-decoration: none;
+    line-height: 1.25;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+
+  .qn-tag.is-priority {
+    color: #2455E8;
+    font-weight: 600;
+  }
+
+  .qn-tag:hover {
+    background: #EFF6FF;
+    border-color: #93C5FD;
+    color: #2455E8;
+  }
+
+  .qn-tag.active {
+    background: #2455E8;
+    border-color: #2455E8;
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .quick-nav-tags {
+      justify-content: flex-start;
+      gap: 8px;
+    }
+    .qn-tag {
+      padding: 7px 11px;
+      font-size: 13px;
+    }
+  }
 </style>
 
 <script>
@@ -408,5 +519,52 @@ const { brandCount = 17 } = Astro.props;
         searchResults.style.display = 'none';
       }
     });
+  }
+
+  // Scroll-spy for Quick Navigation Tags
+  function initQuickNavSpy() {
+    const tags = Array.from(document.querySelectorAll('#quickNavTags .qn-tag')) as HTMLAnchorElement[];
+    if (tags.length === 0) return;
+
+    const targetIds = Array.from(new Set(tags.map(t => t.dataset.targetId).filter(Boolean) as string[]));
+    const sections = targetIds.map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+
+    function setActive(id: string) {
+      let matchedOne = false;
+      tags.forEach(t => {
+        if (!matchedOne && t.dataset.targetId === id) {
+          t.classList.add('active');
+          matchedOne = true;
+        } else {
+          t.classList.remove('active');
+        }
+      });
+    }
+
+    tags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        const id = tag.dataset.targetId;
+        if (id) setActive(id);
+      });
+    });
+
+    if ('IntersectionObserver' in window && sections.length > 0) {
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter(e => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0 && visible[0].target.id) {
+          setActive(visible[0].target.id);
+        }
+      }, { rootMargin: '-96px 0px -65% 0px', threshold: 0.01 });
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initQuickNavSpy);
+  } else {
+    initQuickNavSpy();
   }
 </script>

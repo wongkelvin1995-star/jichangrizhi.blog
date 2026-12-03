@@ -432,6 +432,8 @@ button, input, select, textarea {
   position: relative;
   padding-left: 20px;
   color: var(--color-body);
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .section-bullet-list li::before {

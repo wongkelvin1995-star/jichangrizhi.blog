@@ -31,14 +31,14 @@ function getRankMedalClass(rank: number) {
 ---
 
 <section class="ranking-intelligence-section" id="airport-ranking">
-  <div class="container">
+  <div class="ranking-wide-container">
     <!-- Top Dashboard Header -->
     <div class="ranking-header-card">
       <div class="ranking-header-top">
         <div>
           <div class="ranking-eyebrow">
             <span class="pulse-dot"></span>
-            <span>JICHANGRIZHI · Daily Ranking Intelligence PRO</span>
+            <span>JICHANGRIZHI · 每日机场排名观察</span>
             <span class="tz-pill">Asia/Shanghai (UTC+8)</span>
           </div>
           <h2 class="ranking-main-h2" id="top20-overview">2026机场综合排名TOP20</h2>
@@ -80,7 +80,7 @@ function getRankMedalClass(rank: number) {
     </div>
 
     <!-- TOP 5 Editorial Locked Recommendations -->
-    <div class="ranking-block">
+    <div class="ranking-block" id="top5">
       <div class="block-head">
         <div>
           <h2 class="block-h2">今日机场核心推荐榜</h2>
@@ -166,7 +166,7 @@ function getRankMedalClass(rank: number) {
     </div>
 
     <!-- TOP 6-20 Dynamic Ranking Pool -->
-    <div class="ranking-block">
+    <div class="ranking-block" id="dynamic-ranking">
       <div class="block-head">
         <div>
           <h2 class="block-h2">每日动态机场排名</h2>
@@ -177,9 +177,19 @@ function getRankMedalClass(rank: number) {
         <span class="pool-count-pill">动态池共 {dynamicPool.length} 家</span>
       </div>
 
-      <!-- Desktop Horizontal Data Table -->
+      <!-- Desktop Horizontal Data Table (Full-Width, Zero Horizontal Scroll) -->
       <div class="dynamic-table-wrap">
         <table class="dynamic-ranking-table">
+          <colgroup>
+            <col style="width: 6%;" />
+            <col style="width: 13%;" />
+            <col style="width: 10%;" />
+            <col style="width: 8%;" />
+            <col style="width: 12%;" />
+            <col style="width: 15%;" />
+            <col style="width: 24%;" />
+            <col style="width: 12%;" />
+          </colgroup>
           <thead>
             <tr>
               <th>当前排名</th>
@@ -296,7 +306,7 @@ function getRankMedalClass(rank: number) {
     </div>
 
     <!-- Daily Ranking Briefing -->
-    <div class="ranking-block">
+    <div class="ranking-block" id="ranking-changes">
       <div class="block-head">
         <div>
           <h2 class="block-h2">今日机场排名变化</h2>
@@ -346,6 +356,32 @@ function getRankMedalClass(rank: number) {
   .ranking-intelligence-section {
     padding: 36px 0 24px 0;
     background: #F8FAFC;
+  }
+
+  .ranking-wide-container {
+    width: calc(100% - 48px);
+    max-width: 1800px;
+    margin-inline: auto;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 1440px) and (max-width: 1919px) {
+    .ranking-wide-container {
+      width: 95%;
+    }
+  }
+
+  @media (min-width: 1280px) and (max-width: 1439px) {
+    .ranking-wide-container {
+      width: 96%;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .ranking-wide-container {
+      width: calc(100% - 24px);
+    }
   }
 
   .ranking-header-card {
@@ -753,16 +789,19 @@ function getRankMedalClass(rank: number) {
     background: #1D4ED8;
   }
 
-  /* Dynamic Table (Desktop) */
+  /* Dynamic Table (Desktop, Full-Width Zero Horizontal Scroll) */
   .dynamic-table-wrap {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-radius: 14px;
-    overflow-x: auto;
+    overflow: visible;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    min-width: 0;
   }
   .dynamic-ranking-table {
     width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
     font-size: 14px;
     text-align: left;
@@ -770,17 +809,23 @@ function getRankMedalClass(rank: number) {
   .dynamic-ranking-table th {
     background: #F8FAFC;
     color: #64748B;
-    font-weight: 700;
-    font-size: 12.5px;
-    padding: 14px 16px;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 14px 12px;
     border-bottom: 1px solid #E2E8F0;
-    white-space: nowrap;
+    white-space: normal;
+    min-width: 0;
+    vertical-align: middle;
   }
   .dynamic-ranking-table td {
-    padding: 14px 16px;
+    padding: 14px 12px;
     border-bottom: 1px solid #F1F5F9;
     vertical-align: middle;
     color: #334155;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
   }
   .dynamic-ranking-table tr:last-child td {
     border-bottom: none;
@@ -790,8 +835,8 @@ function getRankMedalClass(rank: number) {
   }
 
   .dyn-rank-num {
-    font-size: 18px;
-    font-weight: 800;
+    font-size: 20px;
+    font-weight: 700;
     color: #0F172A;
     font-variant-numeric: tabular-nums;
   }
@@ -799,6 +844,10 @@ function getRankMedalClass(rank: number) {
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
+  }
+  .td-brand-flex > div {
+    min-width: 0;
   }
   .td-logo-mini {
     width: 34px;
@@ -817,7 +866,9 @@ function getRankMedalClass(rank: number) {
     font-weight: 700;
     color: #0F172A;
     text-decoration: none;
-    font-size: 15px;
+    font-size: 15.5px;
+    display: block;
+    line-height: 1.35;
   }
   .td-brand-link:hover {
     color: #2454ED;
@@ -825,89 +876,118 @@ function getRankMedalClass(rank: number) {
   .td-brand-sub {
     font-size: 12px;
     color: #64748B;
+    line-height: 1.35;
   }
   .td-prev {
     font-size: 12px;
     color: #64748B;
     margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
   }
   .dyn-score-num {
-    font-size: 17px;
+    font-size: 18px;
+    font-weight: 700;
     color: #0F172A;
+    font-variant-numeric: tabular-nums;
   }
   .dyn-score-max {
     font-size: 12px;
     color: #64748B;
   }
   .data-pending-tag {
+    display: inline-block;
     font-size: 12px;
     background: #F1F5F9;
     color: #64748B;
     padding: 3px 8px;
     border-radius: 6px;
-    white-space: nowrap;
+    line-height: 1.35;
   }
   .td-price {
     font-weight: 700;
     color: #0F172A;
+    font-variant-numeric: tabular-nums;
   }
   .td-traffic,
   .td-test-time {
-    font-size: 12px;
+    font-size: 12.5px;
     color: #64748B;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
   }
   .proto-tag {
+    display: inline-block;
     background: #F8FAFC;
     border: 1px solid #E2E8F0;
-    padding: 3px 8px;
+    padding: 4px 8px;
     border-radius: 6px;
-    font-size: 12px;
-    white-space: nowrap;
+    font-size: 12.5px;
+    line-height: 1.4;
   }
   .td-net-stat {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     color: #0F172A;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
   }
   .td-btn-group {
     display: flex;
-    gap: 6px;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .tbl-btn-detail,
   .tbl-btn-aff {
-    padding: 6px 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    padding: 0 12px;
     border-radius: 6px;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
+    box-sizing: border-box;
+    transition: all 0.15s ease;
   }
   .tbl-btn-detail {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    border: 1px solid #D6E1F1;
     color: #334155;
   }
   .tbl-btn-detail:hover {
     border-color: #2454ED;
     color: #2454ED;
+    background: #EFF6FF;
   }
   .tbl-btn-aff {
     background: #2454ED;
+    border: 1px solid #2454ED;
     color: #FFFFFF;
   }
+  .tbl-btn-aff:hover {
+    background: #1D4ED8;
+  }
 
-  /* Mobile Dynamic Cards */
+  /* Tablet / Mobile Dynamic Cards (<= 1023px) */
   .dynamic-mobile-cards {
     display: none;
-    flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1023px) {
     .dynamic-table-wrap {
       display: none;
     }
     .dynamic-mobile-cards {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 767px) {
+    .dynamic-mobile-cards {
+      grid-template-columns: 1fr;
     }
   }
   .mob-rank-card {
