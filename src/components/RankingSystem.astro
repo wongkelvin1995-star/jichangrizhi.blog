@@ -1,0 +1,1036 @@
+---
+import { getLatestRanking } from '../lib/ranking-data.ts';
+
+const snapshot = getLatestRanking();
+const top5 = snapshot.items.slice(0, 5);
+const dynamicPool = snapshot.items.slice(5, 20);
+const briefing = snapshot.briefing;
+
+function formatChangeBadge(item: typeof snapshot.items[0]) {
+  if (item.isEditorialLocked) {
+    return { text: '固定推荐', cls: 'badge-locked' };
+  }
+  if (item.change === 'up') {
+    return { text: `↑ ${item.changeDelta}`, cls: 'badge-up' };
+  }
+  if (item.change === 'down') {
+    return { text: `↓ ${item.changeDelta}`, cls: 'badge-down' };
+  }
+  if (item.change === 'new') {
+    return { text: 'NEW', cls: 'badge-new' };
+  }
+  return { text: '— 持平', cls: 'badge-same' };
+}
+
+function getRankMedalClass(rank: number) {
+  if (rank === 1) return 'rank-gold';
+  if (rank === 2) return 'rank-silver';
+  if (rank === 3) return 'rank-bronze';
+  return 'rank-normal';
+}
+---
+
+<section class="ranking-intelligence-section" id="airport-ranking">
+  <div class="container">
+    <!-- Top Dashboard Header -->
+    <div class="ranking-header-card">
+      <div class="ranking-header-top">
+        <div>
+          <div class="ranking-eyebrow">
+            <span class="pulse-dot"></span>
+            <span>JICHANGRIZHI · Daily Ranking Intelligence PRO</span>
+            <span class="tz-pill">Asia/Shanghai (UTC+8)</span>
+          </div>
+          <h2 class="ranking-main-h2" id="top20-overview">2026机场综合排名TOP20</h2>
+          <p class="ranking-subtitle">
+            汇总主流机场的套餐价格、节点线路、网络表现、客户端兼容性及服务信息，建立每日机场排名观察记录，帮助用户比较不同机场的综合表现。
+          </p>
+        </div>
+
+        <div class="ranking-schedule-box">
+          <div class="schedule-title">每日 4 次自动巡检节点 (UTC+8)</div>
+          <div class="schedule-times">
+            <span class="time-chip">00:05 快照</span>
+            <span class="time-chip">08:00 晨检</span>
+            <span class="time-chip">14:00 午评</span>
+            <span class="time-chip">22:00 晚高峰</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Real Timestamps -->
+      <div class="ranking-timestamps-bar">
+        <div class="ts-item">
+          <span class="ts-label">最后检查时间</span>
+          <span class="ts-val">{snapshot.lastCheckedDisplay}</span>
+        </div>
+        <div class="ts-item">
+          <span class="ts-label">最后数据采集</span>
+          <span class="ts-val">{snapshot.lastCollectedAt.replace('T', ' ').replace('+08:00', '')}</span>
+        </div>
+        <div class="ts-item">
+          <span class="ts-label">最后排名计算</span>
+          <span class="ts-val">{snapshot.lastCalculatedAt.replace('T', ' ').replace('+08:00', '')}</span>
+        </div>
+        <div class="ts-item">
+          <span class="ts-label">最后内容更新</span>
+          <span class="ts-val">{snapshot.lastContentUpdatedAt.replace('T', ' ').replace('+08:00', '')}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP 5 Editorial Locked Recommendations -->
+    <div class="ranking-block">
+      <div class="block-head">
+        <div>
+          <h2 class="block-h2">今日机场核心推荐榜</h2>
+          <p class="block-desc">
+            TOP 1–5 为本站固定编辑推荐位置（不参与自动换位），仍同步展示真实套餐价格、实测延迟/响应率与客观网络状态，并明确标注商业推广关系。
+          </p>
+        </div>
+        <span class="editorial-notice-pill">编辑固定推荐榜 · 商业合作披露</span>
+      </div>
+
+      <div class="top5-grid">
+        {top5.map(item => {
+          const medalCls = getRankMedalClass(item.rank);
+          const isFirst = item.rank === 1;
+          return (
+            <article class={`top5-card ${isFirst ? 'card-first-gold' : ''}`}>
+              <div class="top5-card-head">
+                <div class="rank-badge-wrap">
+                  <span class={`rank-num ${medalCls}`}>TOP {item.rank}</span>
+                  {isFirst && <span class="core-rec-badge">核心推荐</span>}
+                  <span class="change-pill badge-locked">固定推荐</span>
+                </div>
+                <div class="prev-rank-text">昨日第 {item.prevRank} 名</div>
+              </div>
+
+              <div class="top5-brand-row">
+                <div class={`brand-monogram ${medalCls}`}>{item.name.slice(0, 1)}</div>
+                <div>
+                  <h3 class="top5-brand-name">{item.name}</h3>
+                  <div class="top5-brand-en">{item.englishName || item.id}</div>
+                </div>
+                <div class="top5-score-box">
+                  {item.hasSufficientData && item.score !== null ? (
+                    <>
+                      <span class="score-val">{item.score}</span>
+                      <span class="score-unit">分 / 100</span>
+                    </>
+                  ) : (
+                    <span class="score-pending">待补实测</span>
+                  )}
+                </div>
+              </div>
+
+              <div class="top5-metrics-grid">
+                <div class="metric-cell">
+                  <span class="m-label">最低月付</span>
+                  <span class="m-value">{item.minMonthlyPrice ? `¥${item.minMonthlyPrice}/月` : '见详情'}</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="m-label">起步流量</span>
+                  <span class="m-value">{item.minPlanTraffic || '见套餐'}</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="m-label">确认协议</span>
+                  <span class="m-value">{item.protocols || '主流协议'}</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="m-label">最近实测</span>
+                  <span class="m-value">{item.lastTestTime}</span>
+                </div>
+              </div>
+
+              <div class="top5-status-bar">
+                <span class="status-dot-ok"></span>
+                <span class="status-text">网络状态：{item.networkStatus}</span>
+              </div>
+
+              <div class="top5-actions">
+                <a href={item.detailUrl} class="btn-detail">查看品牌资料</a>
+                <a
+                  href={item.affUrl}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  class="btn-aff"
+                >
+                  官网注册入口 ↗
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- TOP 6-20 Dynamic Ranking Pool -->
+    <div class="ranking-block">
+      <div class="block-head">
+        <div>
+          <h2 class="block-h2">每日动态机场排名</h2>
+          <p class="block-desc">
+            第 6–20 名基于 100 分制动态评分引擎自动排序；无足够实测数据的品牌保留观察区状态，不虚构评分。
+          </p>
+        </div>
+        <span class="pool-count-pill">动态池共 {dynamicPool.length} 家</span>
+      </div>
+
+      <!-- Desktop Horizontal Data Table -->
+      <div class="dynamic-table-wrap">
+        <table class="dynamic-ranking-table">
+          <thead>
+            <tr>
+              <th>当前排名</th>
+              <th>机场品牌</th>
+              <th>昨日 / 变化</th>
+              <th>综合评分</th>
+              <th>最低套餐 / 流量</th>
+              <th>已确认协议</th>
+              <th>最近网络状态与实测时间</th>
+              <th>操作入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dynamicPool.map(item => {
+              const badge = formatChangeBadge(item);
+              return (
+                <tr>
+                  <td class="td-rank">
+                    <span class="dyn-rank-num">#{item.rank}</span>
+                  </td>
+                  <td class="td-brand">
+                    <div class="td-brand-flex">
+                      <span class="td-logo-mini">{item.name.slice(0, 1)}</span>
+                      <div>
+                        <a href={item.detailUrl} class="td-brand-link">{item.name}</a>
+                        <div class="td-brand-sub">{item.englishName || item.lineTypes}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="td-change">
+                    <div class="td-prev">昨日 #{item.prevRank}</div>
+                    <span class={`change-pill ${badge.cls}`}>{badge.text}</span>
+                  </td>
+                  <td class="td-score">
+                    {item.hasSufficientData && item.score !== null ? (
+                      <div class="score-pill-wrap">
+                        <strong class="dyn-score-num">{item.score}</strong>
+                        <span class="dyn-score-max">/100</span>
+                      </div>
+                    ) : (
+                      <span class="data-pending-tag">{item.dataStatus}</span>
+                    )}
+                  </td>
+                  <td class="td-plan">
+                    <div class="td-price">{item.minMonthlyPrice ? `¥${item.minMonthlyPrice}/月起` : '见详情'}</div>
+                    <div class="td-traffic">{item.minPlanTraffic}</div>
+                  </td>
+                  <td class="td-proto">
+                    <span class="proto-tag">{item.protocols || '待确认'}</span>
+                  </td>
+                  <td class="td-status">
+                    <div class="td-net-stat">{item.networkStatus}</div>
+                    <div class="td-test-time">实测：{item.lastTestTime}</div>
+                  </td>
+                  <td class="td-actions">
+                    <div class="td-btn-group">
+                      <a href={item.detailUrl} class="tbl-btn-detail">资料</a>
+                      <a
+                        href={item.affUrl}
+                        target="_blank"
+                        rel="sponsored noopener noreferrer"
+                        class="tbl-btn-aff"
+                      >
+                        注册 ↗
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Vertical Cards -->
+      <div class="dynamic-mobile-cards">
+        {dynamicPool.map(item => {
+          const badge = formatChangeBadge(item);
+          return (
+            <article class="mob-rank-card">
+              <div class="mob-card-top">
+                <div class="mob-rank-left">
+                  <span class="dyn-rank-num">#{item.rank}</span>
+                  <span class="td-logo-mini">{item.name.slice(0, 1)}</span>
+                  <div>
+                    <h3 class="mob-brand-name">{item.name}</h3>
+                    <span class="mob-prev-text">昨日 #{item.prevRank}</span>
+                  </div>
+                </div>
+                <div class="mob-rank-right">
+                  <span class={`change-pill ${badge.cls}`}>{badge.text}</span>
+                  {item.hasSufficientData && item.score !== null ? (
+                    <span class="mob-score">{item.score} 分</span>
+                  ) : (
+                    <span class="data-pending-tag">{item.dataStatus}</span>
+                  )}
+                </div>
+              </div>
+
+              <div class="mob-meta-rows">
+                <div><strong>最低套餐：</strong>{item.minMonthlyPrice ? `¥${item.minMonthlyPrice}/月` : '见详情'} · {item.minPlanTraffic}</div>
+                <div><strong>协议支持：</strong>{item.protocols || '待确认'}</div>
+                <div><strong>网络状态：</strong>{item.networkStatus}（{item.lastTestTime}）</div>
+              </div>
+
+              <div class="mob-actions">
+                <a href={item.detailUrl} class="btn-detail">查看品牌资料</a>
+                <a href={item.affUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn-aff">官网注册入口 ↗</a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Daily Ranking Briefing -->
+    <div class="ranking-block">
+      <div class="block-head">
+        <div>
+          <h2 class="block-h2">今日机场排名变化</h2>
+          <p class="block-desc">今日机场排名观察 · 基于真实快照比对自动生成，无实质数据变化时保持客观稳定说明。</p>
+        </div>
+        <span class="briefing-date-pill">观察日：{snapshot.date}</span>
+      </div>
+
+      <div class="briefing-card">
+        <div class="briefing-summary-banner">
+          <span class="briefing-badge">今日摘要</span>
+          <p>{briefing.summary}</p>
+        </div>
+
+        <div class="briefing-grid">
+          <div class="briefing-item">
+            <span class="bi-label">上升幅度最大</span>
+            <span class="bi-val up">{briefing.topRiser}</span>
+          </div>
+          <div class="briefing-item">
+            <span class="bi-label">下降幅度最大</span>
+            <span class="bi-val down">{briefing.topFaller}</span>
+          </div>
+          <div class="briefing-item">
+            <span class="bi-label">新进入排行榜</span>
+            <span class="bi-val">{briefing.newEntries}</span>
+          </div>
+          <div class="briefing-item">
+            <span class="bi-label">最新网络与节点状态</span>
+            <span class="bi-val">{briefing.latestMaintenance}</span>
+          </div>
+          <div class="briefing-item">
+            <span class="bi-label">最新套餐价格调整</span>
+            <span class="bi-val">{briefing.latestPricing}</span>
+          </div>
+          <div class="briefing-item">
+            <span class="bi-label">最新节点测速结果</span>
+            <span class="bi-val">{briefing.latestSpeedTest}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ranking-intelligence-section {
+    padding: 36px 0 24px 0;
+    background: #F8FAFC;
+  }
+
+  .ranking-header-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+
+  .ranking-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .ranking-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #2454ED;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16A34A;
+    display: inline-block;
+  }
+
+  .tz-pill {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+  }
+
+  .ranking-main-h2 {
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.35;
+    margin: 0 0 8px 0;
+  }
+
+  .ranking-subtitle {
+    font-size: 15.5px;
+    color: #334155;
+    line-height: 1.7;
+    max-width: 720px;
+    margin: 0;
+  }
+
+  .ranking-schedule-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    min-width: 260px;
+  }
+
+  .schedule-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748B;
+    margin-bottom: 8px;
+  }
+
+  .schedule-times {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .time-chip {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #0F172A;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .ranking-timestamps-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid #E2E8F0;
+  }
+
+  @media (max-width: 900px) {
+    .ranking-timestamps-bar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 540px) {
+    .ranking-timestamps-bar {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ts-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ts-label {
+    font-size: 12px;
+    color: #64748B;
+  }
+  .ts-val {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0F172A;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ranking-block {
+    margin-bottom: 36px;
+  }
+
+  .block-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .block-h2 {
+    font-size: clamp(22px, 2.5vw, 26px);
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.35;
+    margin: 0 0 6px 0;
+  }
+
+  .block-desc {
+    font-size: 14.5px;
+    color: #64748B;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .editorial-notice-pill,
+  .pool-count-pill,
+  .briefing-date-pill {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  /* TOP 5 Cards */
+  .top5-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .top5-grid > article:first-child {
+    grid-column: span 3;
+  }
+  @media (max-width: 960px) {
+    .top5-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .top5-grid > article:first-child {
+      grid-column: span 2;
+    }
+  }
+  @media (max-width: 640px) {
+    .top5-grid {
+      grid-template-columns: 1fr;
+    }
+    .top5-grid > article:first-child {
+      grid-column: span 1;
+    }
+  }
+
+  .top5-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .top5-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+  }
+  .card-first-gold {
+    border: 2px solid #B88B2F;
+    background: linear-gradient(180deg, #FFFDF8 0%, #FFFFFF 100%);
+  }
+
+  .top5-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .rank-badge-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .rank-num {
+    font-size: 20px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .rank-gold { color: #B88B2F; }
+  .rank-silver { color: #8994A3; }
+  .rank-bronze { color: #AD7954; }
+  .rank-normal { color: #1E293B; }
+
+  .core-rec-badge {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #F59E0B;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .change-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+  .badge-locked { background: #EFF6FF; color: #1D4ED8; }
+  .badge-up { background: #DCFCE7; color: #16A34A; }
+  .badge-down { background: #FEE2E2; color: #DC2626; }
+  .badge-same { background: #F1F5F9; color: #64748B; }
+  .badge-new { background: #FEF3C7; color: #B45309; }
+
+  .prev-rank-text {
+    font-size: 12px;
+    color: #64748B;
+  }
+
+  .top5-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-monogram {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #F1F5F9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .brand-monogram.rank-gold { background: #FEF3C7; color: #B88B2F; }
+  .brand-monogram.rank-silver { background: #F1F5F9; color: #64748B; }
+  .brand-monogram.rank-bronze { background: #FFEDD5; color: #AD7954; }
+
+  .top5-brand-name {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+    line-height: 1.3;
+  }
+  .top5-brand-en {
+    font-size: 12.5px;
+    color: #64748B;
+  }
+
+  .top5-score-box {
+    margin-left: auto;
+    text-align: right;
+  }
+  .score-val {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0F172A;
+    font-variant-numeric: tabular-nums;
+  }
+  .score-unit {
+    font-size: 12px;
+    color: #64748B;
+    display: block;
+  }
+  .score-pending {
+    font-size: 12px;
+    color: #64748B;
+    background: #F1F5F9;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .top5-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    background: #F8FAFC;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .card-first-gold .top5-metrics-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  @media (max-width: 640px) {
+    .card-first-gold .top5-metrics-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .metric-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .m-label {
+    font-size: 12px;
+    color: #64748B;
+  }
+  .m-value {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0F172A;
+  }
+
+  .top5-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #334155;
+    background: #F8FAFC;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+  }
+  .status-dot-ok {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16A34A;
+    flex-shrink: 0;
+  }
+
+  .top5-actions,
+  .mob-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+  }
+  .btn-detail,
+  .btn-aff {
+    flex: 1;
+    text-align: center;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .btn-detail {
+    background: #F8FAFC;
+    color: #0F172A;
+    border: 1px solid #E2E8F0;
+  }
+  .btn-detail:hover {
+    border-color: #2454ED;
+    color: #2454ED;
+  }
+  .btn-aff {
+    background: #2454ED;
+    color: #FFFFFF;
+  }
+  .btn-aff:hover {
+    background: #1D4ED8;
+  }
+
+  /* Dynamic Table (Desktop) */
+  .dynamic-table-wrap {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    overflow-x: auto;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  }
+  .dynamic-ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+  }
+  .dynamic-ranking-table th {
+    background: #F8FAFC;
+    color: #64748B;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #E2E8F0;
+    white-space: nowrap;
+  }
+  .dynamic-ranking-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: middle;
+    color: #334155;
+  }
+  .dynamic-ranking-table tr:last-child td {
+    border-bottom: none;
+  }
+  .dynamic-ranking-table tr:hover td {
+    background: #F8FAFC;
+  }
+
+  .dyn-rank-num {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0F172A;
+    font-variant-numeric: tabular-nums;
+  }
+  .td-brand-flex {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .td-logo-mini {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #EFF6FF;
+    color: #2454ED;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .td-brand-link {
+    font-weight: 700;
+    color: #0F172A;
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .td-brand-link:hover {
+    color: #2454ED;
+  }
+  .td-brand-sub {
+    font-size: 12px;
+    color: #64748B;
+  }
+  .td-prev {
+    font-size: 12px;
+    color: #64748B;
+    margin-bottom: 4px;
+  }
+  .dyn-score-num {
+    font-size: 17px;
+    color: #0F172A;
+  }
+  .dyn-score-max {
+    font-size: 12px;
+    color: #64748B;
+  }
+  .data-pending-tag {
+    font-size: 12px;
+    background: #F1F5F9;
+    color: #64748B;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .td-price {
+    font-weight: 700;
+    color: #0F172A;
+  }
+  .td-traffic,
+  .td-test-time {
+    font-size: 12px;
+    color: #64748B;
+  }
+  .proto-tag {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .td-net-stat {
+    font-size: 13px;
+    font-weight: 500;
+    color: #0F172A;
+  }
+  .td-btn-group {
+    display: flex;
+    gap: 6px;
+  }
+  .tbl-btn-detail,
+  .tbl-btn-aff {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .tbl-btn-detail {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    color: #334155;
+  }
+  .tbl-btn-detail:hover {
+    border-color: #2454ED;
+    color: #2454ED;
+  }
+  .tbl-btn-aff {
+    background: #2454ED;
+    color: #FFFFFF;
+  }
+
+  /* Mobile Dynamic Cards */
+  .dynamic-mobile-cards {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+  }
+  @media (max-width: 900px) {
+    .dynamic-table-wrap {
+      display: none;
+    }
+    .dynamic-mobile-cards {
+      display: flex;
+    }
+  }
+  .mob-rank-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mob-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .mob-rank-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mob-brand-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+  }
+  .mob-prev-text {
+    font-size: 12px;
+    color: #64748B;
+  }
+  .mob-rank-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  .mob-score {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0F172A;
+  }
+  .mob-meta-rows {
+    font-size: 13.5px;
+    color: #334155;
+    background: #F8FAFC;
+    padding: 10px 12px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.5;
+  }
+
+  /* Briefing Card */
+  .briefing-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .briefing-summary-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .briefing-badge {
+    background: #2454ED;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .briefing-summary-banner p {
+    margin: 0;
+    font-size: 14.5px;
+    color: #0F172A;
+    font-weight: 500;
+  }
+
+  .briefing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) {
+    .briefing-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .briefing-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .briefing-item {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .bi-label {
+    font-size: 12px;
+    color: #64748B;
+    font-weight: 600;
+  }
+  .bi-val {
+    font-size: 13.5px;
+    color: #0F172A;
+    line-height: 1.55;
+  }
+  .bi-val.up { color: #16A34A; font-weight: 600; }
+  .bi-val.down { color: #DC2626; font-weight: 600; }
+</style>

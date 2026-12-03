@@ -1,0 +1,113 @@
+---
+import { RANKING_FAQS } from '../lib/ranking-faqs.ts';
+---
+
+<section class="ranking-faq-section" id="ranking-faq">
+  <div class="container">
+    <div class="block-head">
+      <div>
+        <h2 class="block-h2">机场排名常见问题</h2>
+        <p class="block-desc">
+          围绕 2026 机场排名评分机制、每日更新规律、晚高峰测试解读与历史排名查询的 10 项核心专题解答。
+        </p>
+      </div>
+    </div>
+
+    <div class="ranking-faq-grid">
+      {RANKING_FAQS.map((item, idx) => (
+        <details class="ranking-faq-card" open={idx < 2}>
+          <summary class="rf-question">
+            <span class="rf-title">{item.q}</span>
+            <span class="rf-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="rf-answer">
+            <p>{item.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ranking-faq-section {
+    padding: 16px 0 48px 0;
+    background: #F8FAFC;
+  }
+
+  .block-head {
+    margin-bottom: 20px;
+  }
+
+  .block-h2 {
+    font-size: clamp(22px, 2.5vw, 26px);
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.35;
+    margin: 0 0 6px 0;
+  }
+
+  .block-desc {
+    font-size: 14.5px;
+    color: #64748B;
+    margin: 0;
+  }
+
+  .ranking-faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .ranking-faq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ranking-faq-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+  }
+  .ranking-faq-card[open] {
+    border-color: #BFDBFE;
+  }
+
+  .rf-question {
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #0F172A;
+    list-style: none;
+  }
+  .rf-question::-webkit-details-marker {
+    display: none;
+  }
+  .rf-chevron {
+    color: #64748B;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .ranking-faq-card[open] .rf-chevron {
+    transform: rotate(180deg);
+    color: #2454ED;
+  }
+
+  .rf-answer {
+    padding: 0 18px 16px 18px;
+    font-size: 14.5px;
+    color: #334155;
+    line-height: 1.7;
+  }
+  .rf-answer p {
+    margin: 0;
+  }
+</style>

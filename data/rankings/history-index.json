@@ -1,0 +1,212 @@
+{
+  "updatedAt": "2026-12-03T14:54:56+08:00",
+  "records": [
+    {
+      "date": "2026-12-03",
+      "lastCalculatedAt": "2026-12-03T14:54:56+08:00",
+      "briefing": "今日共有 3 家机场排名上升、8 家下降；TOP 5 固定编辑推荐保持不变。",
+      "items": [
+        {
+          "id": "lingdongyun",
+          "name": "灵动云",
+          "rank": 1,
+          "prevRank": 1,
+          "change": "locked",
+          "changeDelta": 0,
+          "score": 89.3,
+          "isEditorialLocked": true
+        },
+        {
+          "id": "muguang",
+          "name": "暮光加速",
+          "rank": 2,
+          "prevRank": 2,
+          "change": "locked",
+          "changeDelta": 0,
+          "score": 79.2,
+          "isEditorialLocked": true
+        },
+        {
+          "id": "weifeng",
+          "name": "微风网络",
+          "rank": 3,
+          "prevRank": 3,
+          "change": "locked",
+          "changeDelta": 0,
+          "score": 79.8,
+          "isEditorialLocked": true
+        },
+        {
+          "id": "feimaoyun",
+          "name": "飞猫云",
+          "rank": 4,
+          "prevRank": 4,
+          "change": "locked",
+          "changeDelta": 0,
+          "score": 76,
+          "isEditorialLocked": true
+        },
+        {
+          "id": "dalaoyun",
+          "name": "大佬云",
+          "rank": 5,
+          "prevRank": 5,
+          "change": "locked",
+          "changeDelta": 0,
+          "score": 85.2,
+          "isEditorialLocked": true
+        },
+        {
+          "id": "flyv",
+          "name": "飞V",
+          "rank": 6,
+          "prevRank": 13,
+          "change": "up",
+          "changeDelta": 7,
+          "score": 95,
+          "isEditorialLocked": false
+        },
+        {
+          "id": "yinxingren",
+          "name": "隐形人",
+          "rank": 7,
+          "prevRank": 14,
+          "change": "up",
+          "changeDelta": 7,
+          "score": 91.1,
+          "isEditorialLocked": false
+        },
+        {
+          "id": "langwang",
+          "name": "浪网",
+          "rank": 8,
+          "prevRank": 16,
+          "change": "up",
+          "changeDelta": 8,
+          "score": 82.4,
+          "isEditorialLocked": false
+        },
+        {
+          "id": "weituyun",
+          "name": "唯兔云",
+          "rank": 9,
+          "prevRank": 6,
+          "change": "down",
+          "changeDelta": 3,
+          "score": 82.3,
+          "isEditorialLocked": false
+        },
+        {
+          "id": "wuyoulianjie",
+          "name": "无忧连接",
+          "rank": 10,
+          "prevRank": 7,
+          "change": "down",
+          "changeDelta": 3,
+          "score": 81.3,
+          "isEditorialLocked": false
+        },
+        {
+          "id": "kuajieyun",
+          "name": "跨界云",
+          "rank": 11,
+          "prevRank": 8,
+          "change": "down",
+          "changeDelta": 3,
+          "score": 81.3,
+          "isEditorialLocked": false
+        },
+        {
+          "id": "u1s1",
+          "name": "U1S1（有一说一）",
+          "rank": 12,
+          "prevRank": 9,
+          "change": "down",
+          "changeDelta": 3,
+          "score": 81.3,
+          "isEditorialLocked": false
+        },
+        {
+          "id": "firefly",
+          "name": "Firefly",
+          "rank": 13,
+          "prevRank": 10,
+          "change": "down",
+          "changeDelta": 3,
+          "score": 79.8,
+          "isEditorialLocked": false
+        },
+        {
+          "id": "lingmaoyun",
+          "name": "灵猫网络",
+          "rank": 14,
+          "prevRank": 11,
+          "change": "down",
+          "changeDelta": 3,
+          "score": 79.8,
+          "isEditorialLocked": false
+        },
+        {
+          "id": "shanyue",
+          "name": "闪跃",
+          "rank": 15,
+          "prevRank": 12,
+          "change": "down",
+          "changeDelta": 3,
+          "score": 79.8,
+          "isEditorialLocked": false
+        },
+        {
+          "id": "tiziyun",
+          "name": "梯子云",
+          "rank": 16,
+          "prevRank": 15,
+          "change": "down",
+          "changeDelta": 1,
+          "score": 76.3,
+          "isEditorialLocked": false
+        },
+        {
+          "id": "quanqiuyun",
+          "name": "全球云",
+          "rank": 17,
+          "prevRank": 17,
+          "change": "same",
+          "changeDelta": 0,
+          "score": null,
+          "isEditorialLocked": false
+        },
+        {
+          "id": "sogoyun",
+          "name": "Sogo云",
+          "rank": 18,
+          "prevRank": 18,
+          "change": "same",
+          "changeDelta": 0,
+          "score": null,
+          "isEditorialLocked": false
+        },
+        {
+          "id": "guangsuyun",
+          "name": "光速云",
+          "rank": 19,
+          "prevRank": 19,
+          "change": "same",
+          "changeDelta": 0,
+          "score": null,
+          "isEditorialLocked": false
+        },
+        {
+          "id": "xingdaomeng",
+          "name": "星岛梦",
+          "rank": 20,
+          "prevRank": 20,
+          "change": "same",
+          "changeDelta": 0,
+          "score": null,
+          "isEditorialLocked": false
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "indexnow": "node scripts/indexnow.mjs",
+    "update-rankings": "node scripts/update-rankings.mjs",
     "validate": "node scripts/validate.mjs"
   },
   "dependencies": {

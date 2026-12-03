@@ -1,0 +1,1802 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai (UTC+8)",
+  "lastCheckedAt": "2026-12-03T14:54:56+08:00",
+  "lastCheckedDisplay": "2026-12-03 14:54:56 (UTC+8)",
+  "lastCollectedAt": "2026-12-03T14:20:00+08:00",
+  "lastCalculatedAt": "2026-12-03T14:54:56+08:00",
+  "lastContentUpdatedAt": "2026-12-03T14:54:56+08:00",
+  "contentChanged": true,
+  "totalBrands": 20,
+  "briefing": {
+    "summary": "今日共有 3 家机场排名上升、8 家下降；TOP 5 固定编辑推荐保持不变。",
+    "topRiser": "浪网（↑ 8，现第 8 名）",
+    "topFaller": "唯兔云（↓ 3，现第 9 名）",
+    "newEntries": "今日无新入榜品牌（20 家完整收录）",
+    "latestMaintenance": "当前 20 家收录品牌资料均已核验至 2026-12-03；梯子云日本单节点超时、隐形人 3 节点超时已在实测记录中如实标注。",
+    "latestPricing": "大佬云更新 ¥19.99/月（120GB）及优惠码 dly888（7 折）；暮光加速至尊版 1500GB 月付 ¥180；飞猫云月付 ¥15 起。",
+    "latestSpeedTest": "已收录暮光加速、隐形人、飞猫云、梯子云、FLYV、灵动云 6 大时段宽带节点实测图；FLYV 傍晚均延 39.6ms，灵动云晚高峰 60 节点 100% 连通。"
+  },
+  "items": [
+    {
+      "rank": 1,
+      "prevRank": 1,
+      "change": "locked",
+      "changeDelta": 0,
+      "isEditorialLocked": true,
+      "id": "lingdongyun",
+      "name": "灵动云",
+      "englishName": "LingDongYun / LingDong Cloud",
+      "affUrl": "https://varnexa.lingdongaff.com/#/?code=kvkETGFJ",
+      "detailUrl": "/airports/lingdongyun/",
+      "minMonthlyPrice": 20,
+      "minPlanTraffic": "100 GB/月",
+      "protocols": "Shadowsocks",
+      "lineTypes": "IEPL 专线 + BGP 智能调度，穿云套餐为 IPLC 专线",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+      "nodeCount": "60 个节点",
+      "promoCode": "ld888",
+      "promoDiscount": "8 折",
+      "hasSufficientData": true,
+      "score": 89.3,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 30,
+          "note": "实测节点响应率 100%"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 14,
+          "note": "平均延迟 41.8 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 7.5,
+          "note": "MiaoKo 中位速度约 13.2 Mbps"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 13.5,
+          "note": "最低月付 ¥20（100 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（60 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：Shadowsocks"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 ld888"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "响应率 100% · 均延 41.8ms",
+      "lastTestTime": "2026-11-29，北京时间 20:00–21:00（中国测试）",
+      "nodeTestImg": "/images/node-tests/lingdongyun.png",
+      "timeWindow": "20:00-21:00",
+      "networkPeriod": "晚间网络核心高峰期（黄金拥堵档）",
+      "responseRate": 100,
+      "avgLatencyMs": 41.8,
+      "medianSpeedMbps": 13.2
+    },
+    {
+      "rank": 2,
+      "prevRank": 2,
+      "change": "locked",
+      "changeDelta": 0,
+      "isEditorialLocked": true,
+      "id": "muguang",
+      "name": "暮光加速",
+      "englishName": "Twilight",
+      "affUrl": "https://varnexa.twilightaff.com/#/?code=8zm4oNsw",
+      "detailUrl": "/airports/muguang/",
+      "minMonthlyPrice": 20,
+      "minPlanTraffic": "120 GB/月",
+      "protocols": "VLESS",
+      "lineTypes": "BGP 智能路由 + IPLC 专线出口",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+      "nodeCount": "60 个节点",
+      "promoCode": "mm88",
+      "promoDiscount": "8 折",
+      "hasSufficientData": true,
+      "score": 79.2,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 30,
+          "note": "实测节点响应率 100%"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 11.4,
+          "note": "平均延迟 71.8 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 0,
+          "note": "未含带宽吞吐测速"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 13.5,
+          "note": "最低月付 ¥20（120 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（60 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：VLESS"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 mm88"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "响应率 100% · 均延 71.8ms",
+      "lastTestTime": "2026-11-30 至 2026-12-02 之间，北京时间 01:00–02:00（中国测试）",
+      "nodeTestImg": "/images/node-tests/muguang.png",
+      "timeWindow": "01:00-02:00",
+      "networkPeriod": "凌晨网络低峰期 / 深度低峰期",
+      "responseRate": 100,
+      "avgLatencyMs": 71.8,
+      "medianSpeedMbps": null
+    },
+    {
+      "rank": 3,
+      "prevRank": 3,
+      "change": "locked",
+      "changeDelta": 0,
+      "isEditorialLocked": true,
+      "id": "weifeng",
+      "name": "微风网络",
+      "englishName": "Breezenet",
+      "affUrl": "https://edp01.breezenetaff.com/#/?code=x2GbcDWz",
+      "detailUrl": "/airports/weifeng/",
+      "minMonthlyPrice": 25,
+      "minPlanTraffic": "200 GB/月",
+      "protocols": "VLESS",
+      "lineTypes": "全 IPLC 专线",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，53 个节点",
+      "nodeCount": "53 个节点",
+      "promoCode": "weifeng90",
+      "promoDiscount": "9 折",
+      "hasSufficientData": true,
+      "score": 79.8,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 24,
+          "note": "品牌方提供 MiaoKo 测速记录"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 5,
+          "note": "平均延迟 150.8 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 15,
+          "note": "MiaoKo 中位速度约 734 Mbps"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 12,
+          "note": "最低月付 ¥25（200 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（53 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：VLESS"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 weifeng90"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 4.5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "测速中位 734 Mbps · 均延 150.8ms",
+      "lastTestTime": "2026-07-19 18:38",
+      "nodeTestImg": null,
+      "timeWindow": "",
+      "networkPeriod": "",
+      "responseRate": null,
+      "avgLatencyMs": 150.8,
+      "medianSpeedMbps": 734
+    },
+    {
+      "rank": 4,
+      "prevRank": 4,
+      "change": "locked",
+      "changeDelta": 0,
+      "isEditorialLocked": true,
+      "id": "feimaoyun",
+      "name": "飞猫云",
+      "englishName": "FlyCat Cloud",
+      "affUrl": "https://flycat1.flycatvipaff.cc/#/?code=N50J15HY",
+      "detailUrl": "/airports/feimaoyun/",
+      "minMonthlyPrice": 25,
+      "minPlanTraffic": "150 GB/月",
+      "protocols": "Shadowsocks、VLESS",
+      "lineTypes": "全 IPLC 专线",
+      "regions": "香港、台湾、日本、新加坡、美国、韩国、马来西亚、越南、菲律宾、泰国、印度、英国、法国、德国、阿根廷等，共 63 个节点",
+      "nodeCount": "63 个节点",
+      "promoCode": "flycat888",
+      "promoDiscount": "8 折",
+      "hasSufficientData": true,
+      "score": 76,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 28.4,
+          "note": "实测节点响应率 94.7%"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 11.3,
+          "note": "平均延迟 73.1 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 0,
+          "note": "未含带宽吞吐测速"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 12,
+          "note": "最低月付 ¥25（150 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 16 个地区（63 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：Shadowsocks、VLESS"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 flycat888"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "响应率 94.7% · 均延 73.1ms",
+      "lastTestTime": "2026-11-30 至 2026-12-02 之间，北京时间 11:00–12:00（中国测试）",
+      "nodeTestImg": "/images/node-tests/feimaoyun.png",
+      "timeWindow": "11:00-12:00",
+      "networkPeriod": "午前网络活跃期 / 午间网络高峰期",
+      "responseRate": 94.7,
+      "avgLatencyMs": 73.1,
+      "medianSpeedMbps": null
+    },
+    {
+      "rank": 5,
+      "prevRank": 5,
+      "change": "locked",
+      "changeDelta": 0,
+      "isEditorialLocked": true,
+      "id": "dalaoyun",
+      "name": "大佬云",
+      "englishName": "DalaoYun",
+      "affUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=9xplPtHj",
+      "detailUrl": "/airports/dalaoyun/",
+      "minMonthlyPrice": 19.99,
+      "minPlanTraffic": "120 GB/月",
+      "protocols": "VLESS",
+      "lineTypes": "IEPL 专线",
+      "regions": "香港、台湾、日本、新加坡、美国、韩国，共 6 个地区，60 个节点",
+      "nodeCount": "60 个节点",
+      "promoCode": "dly888",
+      "promoDiscount": "7 折",
+      "hasSufficientData": true,
+      "score": 85.2,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 24,
+          "note": "品牌方提供 MiaoKo 测速记录"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 10.4,
+          "note": "平均延迟 84 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 13.5,
+          "note": "MiaoKo 中位速度约 179 Mbps"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 13.5,
+          "note": "最低月付 ¥19.99（120 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 8 个地区（60 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：VLESS"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 dly888"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 4.5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "测速中位 179 Mbps · 均延 84ms",
+      "lastTestTime": "2026-09-23 15:13",
+      "nodeTestImg": null,
+      "timeWindow": "",
+      "networkPeriod": "",
+      "responseRate": null,
+      "avgLatencyMs": 84,
+      "medianSpeedMbps": 179
+    },
+    {
+      "rank": 6,
+      "prevRank": 13,
+      "change": "up",
+      "changeDelta": 7,
+      "isEditorialLocked": false,
+      "id": "flyv",
+      "name": "飞V",
+      "englishName": "FlyV",
+      "affUrl": "https://varnexa.flyvaff.com/#/?code=l8EXSlJz",
+      "detailUrl": "/airports/flyv/",
+      "minMonthlyPrice": 25,
+      "minPlanTraffic": "150 GB/月",
+      "protocols": "Shadowsocks",
+      "lineTypes": "",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60个节点",
+      "nodeCount": "60个节点",
+      "promoCode": "fly20",
+      "promoDiscount": "8 折（例如入门方案月付折后约 ¥20）",
+      "hasSufficientData": true,
+      "score": 95,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 29.5,
+          "note": "实测节点响应率 98.3%"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 14.2,
+          "note": "平均延迟 39.6 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 15,
+          "note": "MiaoKo 中位速度约 900.07 Mbps"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 12,
+          "note": "最低月付 ¥25（150 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（60个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：Shadowsocks"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 fly20"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "响应率 98.3% · 均延 39.6ms",
+      "lastTestTime": "2026-11-30 至 2026-12-02 之间，北京时间 17:00–18:00（中国测试）",
+      "nodeTestImg": "/images/node-tests/flyv.png",
+      "timeWindow": "17:00-18:00",
+      "networkPeriod": "傍晚网络预高峰期 / 晚间网络高峰启动期",
+      "responseRate": 98.3,
+      "avgLatencyMs": 39.6,
+      "medianSpeedMbps": 900.07
+    },
+    {
+      "rank": 7,
+      "prevRank": 14,
+      "change": "up",
+      "changeDelta": 7,
+      "isEditorialLocked": false,
+      "id": "yinxingren",
+      "name": "隐形人",
+      "englishName": "Invisible Network",
+      "affUrl": "https://varnexa.invisibleaff.com/#/?code=ZpUDThgK",
+      "detailUrl": "/airports/yinxingren/",
+      "minMonthlyPrice": 24,
+      "minPlanTraffic": "144 GB/月",
+      "protocols": "VLESS（配合 TLS / REALITY）",
+      "lineTypes": "全节点 IEPL 专线 + BGP 智能优化",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+      "nodeCount": "60 个节点",
+      "promoCode": "yxr888",
+      "promoDiscount": "",
+      "hasSufficientData": true,
+      "score": 91.1,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 28.5,
+          "note": "实测节点响应率 95%"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 11.3,
+          "note": "平均延迟 74 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 15,
+          "note": "MiaoKo 中位速度约 516.73 Mbps"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 12,
+          "note": "最低月付 ¥24（144 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（60 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：VLESS（配合 TLS / REALITY）"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 yxr888"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "响应率 95% · 均延 74ms",
+      "lastTestTime": "2026-11-30 至 2026-12-02 之间，北京时间 07:00–08:00（中国测试）",
+      "nodeTestImg": "/images/node-tests/yinxingren.png",
+      "timeWindow": "07:00-08:00",
+      "networkPeriod": "早间网络上升期 / 早间通勤高峰期",
+      "responseRate": 95,
+      "avgLatencyMs": 74,
+      "medianSpeedMbps": 516.73
+    },
+    {
+      "rank": 8,
+      "prevRank": 16,
+      "change": "up",
+      "changeDelta": 8,
+      "isEditorialLocked": false,
+      "id": "langwang",
+      "name": "浪网",
+      "englishName": "WaveNet",
+      "affUrl": "https://varnexa.wavenetaff.com/#/?code=FYTbyfNp",
+      "detailUrl": "/airports/langwang/",
+      "minMonthlyPrice": 30,
+      "minPlanTraffic": "150 GB/月",
+      "protocols": "VLESS",
+      "lineTypes": "企业级 IEPL 专线 + 三网优化 + 智能负载均衡",
+      "regions": "香港、台湾、日本、新加坡、美国，共 60+ 个节点",
+      "nodeCount": "",
+      "promoCode": "lw888",
+      "promoDiscount": "8 折",
+      "hasSufficientData": true,
+      "score": 82.4,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 24,
+          "note": "品牌方提供 MiaoKo 测速记录"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 8,
+          "note": "平均延迟 112.8 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 15,
+          "note": "MiaoKo 中位速度约 218.92 Mbps"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 12,
+          "note": "最低月付 ¥30（150 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 9.6,
+          "note": "覆盖 6 个地区（多节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：VLESS"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 lw888"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 4.5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "测速中位 218.92 Mbps · 均延 112.8ms",
+      "lastTestTime": "北京时间 22:00–23:00（中国测试）",
+      "nodeTestImg": null,
+      "timeWindow": "22:00-23:00",
+      "networkPeriod": "深夜前网络高峰期 / 深夜网络负载回落期",
+      "responseRate": null,
+      "avgLatencyMs": 112.8,
+      "medianSpeedMbps": 218.92
+    },
+    {
+      "rank": 9,
+      "prevRank": 6,
+      "change": "down",
+      "changeDelta": 3,
+      "isEditorialLocked": false,
+      "id": "weituyun",
+      "name": "唯兔云",
+      "englishName": "OnlyRabbit",
+      "affUrl": "https://fast.v2yunvipaff.com/#/?code=5K47xDoS",
+      "detailUrl": "/airports/weituyun/",
+      "minMonthlyPrice": 14.9,
+      "minPlanTraffic": "150 GB/月",
+      "protocols": "VLESS、Shadowsocks",
+      "lineTypes": "全 IPLC 专线；年付加强专线为 IEPL；另有备用直连节点",
+      "regions": "香港、台湾、日本、新加坡、美国、马来西亚、欧洲，共 7 个地区，65 个节点",
+      "nodeCount": "65 个节点",
+      "promoCode": "rabbit",
+      "promoDiscount": "9 折",
+      "hasSufficientData": true,
+      "score": 82.3,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 24,
+          "note": "品牌方提供 MiaoKo 测速记录"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 5,
+          "note": "平均延迟 183.4 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 15,
+          "note": "MiaoKo 中位速度约 242 Mbps"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 14.5,
+          "note": "最低月付 ¥14.9（150 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 9 个地区（65 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：VLESS、Shadowsocks"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 rabbit"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 4.5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "测速中位 242 Mbps · 均延 183.4ms",
+      "lastTestTime": "2026-05-02 18:21",
+      "nodeTestImg": null,
+      "timeWindow": "",
+      "networkPeriod": "",
+      "responseRate": null,
+      "avgLatencyMs": 183.4,
+      "medianSpeedMbps": 242
+    },
+    {
+      "rank": 10,
+      "prevRank": 7,
+      "change": "down",
+      "changeDelta": 3,
+      "isEditorialLocked": false,
+      "id": "wuyoulianjie",
+      "name": "无忧连接",
+      "englishName": "",
+      "affUrl": "https://wep01.worryfreeaff.com/#/?code=PQKobbDW",
+      "detailUrl": "/airports/wuyoulianjie/",
+      "minMonthlyPrice": 19,
+      "minPlanTraffic": "100 GB/月",
+      "protocols": "VLESS、Trojan、Hysteria2",
+      "lineTypes": "IPLC 专线",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+      "nodeCount": "50 个节点",
+      "promoCode": "wuyou666",
+      "promoDiscount": "8 折",
+      "hasSufficientData": true,
+      "score": 81.3,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 24,
+          "note": "品牌方提供 MiaoKo 测速记录"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 5,
+          "note": "平均延迟 159.6 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 15,
+          "note": "MiaoKo 中位速度约 642 Mbps"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 13.5,
+          "note": "最低月付 ¥19（100 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（50 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：VLESS、Trojan、Hysteria2"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 wuyou666"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 4.5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "测速中位 642 Mbps · 均延 159.6ms",
+      "lastTestTime": "2026-07-18 21:40",
+      "nodeTestImg": null,
+      "timeWindow": "",
+      "networkPeriod": "",
+      "responseRate": null,
+      "avgLatencyMs": 159.6,
+      "medianSpeedMbps": 642
+    },
+    {
+      "rank": 11,
+      "prevRank": 8,
+      "change": "down",
+      "changeDelta": 3,
+      "isEditorialLocked": false,
+      "id": "kuajieyun",
+      "name": "跨界云",
+      "englishName": "",
+      "affUrl": "https://vip02.kuajieaff.com/#/?code=RRYaGiux",
+      "detailUrl": "/airports/kuajieyun/",
+      "minMonthlyPrice": 20,
+      "minPlanTraffic": "120 GB/月",
+      "protocols": "VLESS、Trojan、Shadowsocks",
+      "lineTypes": "IPLC 专线",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+      "nodeCount": "50 个节点",
+      "promoCode": "kuajie",
+      "promoDiscount": "8 折",
+      "hasSufficientData": true,
+      "score": 81.3,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 24,
+          "note": "品牌方提供 MiaoKo 测速记录"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 5,
+          "note": "平均延迟 151 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 15,
+          "note": "MiaoKo 中位速度约 544 Mbps"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 13.5,
+          "note": "最低月付 ¥20（120 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（50 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：VLESS、Trojan、Shadowsocks"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 kuajie"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 4.5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "测速中位 544 Mbps · 均延 151ms",
+      "lastTestTime": "2026-07-19 16:18",
+      "nodeTestImg": null,
+      "timeWindow": "",
+      "networkPeriod": "",
+      "responseRate": null,
+      "avgLatencyMs": 151,
+      "medianSpeedMbps": 544
+    },
+    {
+      "rank": 12,
+      "prevRank": 9,
+      "change": "down",
+      "changeDelta": 3,
+      "isEditorialLocked": false,
+      "id": "u1s1",
+      "name": "U1S1（有一说一）",
+      "englishName": "U1S1",
+      "affUrl": "https://pkdj7.vipaff.cc/#/?code=YChFoeTg",
+      "detailUrl": "/airports/u1s1/",
+      "minMonthlyPrice": 20,
+      "minPlanTraffic": "120 GB/月",
+      "protocols": "Shadowsocks、VLESS",
+      "lineTypes": "BGP 三网智能优化 + IEPL 专线出口",
+      "regions": "香港、台湾、日本、新加坡、美国、欧洲（英国、德国、法国），共 50+ 个节点",
+      "nodeCount": "",
+      "promoCode": "U1S1",
+      "promoDiscount": "8 折",
+      "hasSufficientData": true,
+      "score": 81.3,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 24,
+          "note": "品牌方提供 MiaoKo 测速记录"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 5,
+          "note": "平均延迟 311.4 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 15,
+          "note": "MiaoKo 中位速度约 398 Mbps"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 13.5,
+          "note": "最低月付 ¥20（120 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 9 个地区（多节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：Shadowsocks、VLESS"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 U1S1"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 4.5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "测速中位 398 Mbps · 均延 311.4ms",
+      "lastTestTime": "2026-04-04 12:55",
+      "nodeTestImg": null,
+      "timeWindow": "",
+      "networkPeriod": "",
+      "responseRate": null,
+      "avgLatencyMs": 311.4,
+      "medianSpeedMbps": 398
+    },
+    {
+      "rank": 13,
+      "prevRank": 10,
+      "change": "down",
+      "changeDelta": 3,
+      "isEditorialLocked": false,
+      "id": "firefly",
+      "name": "Firefly",
+      "englishName": "",
+      "affUrl": "https://vip02.fireflyaff.com/#/?code=xoDD1QBg",
+      "detailUrl": "/airports/firefly/",
+      "minMonthlyPrice": 25,
+      "minPlanTraffic": "150 GB/月",
+      "protocols": "VLESS",
+      "lineTypes": "IPLC 专线",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，49 个节点",
+      "nodeCount": "49 个节点",
+      "promoCode": "firefly",
+      "promoDiscount": "8 折",
+      "hasSufficientData": true,
+      "score": 79.8,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 24,
+          "note": "品牌方提供 MiaoKo 测速记录"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 5,
+          "note": "平均延迟 155.6 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 15,
+          "note": "MiaoKo 中位速度约 357 Mbps"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 12,
+          "note": "最低月付 ¥25（150 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（49 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：VLESS"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 firefly"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 4.5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "测速中位 357 Mbps · 均延 155.6ms",
+      "lastTestTime": "2026-07-16 01:14",
+      "nodeTestImg": null,
+      "timeWindow": "",
+      "networkPeriod": "",
+      "responseRate": null,
+      "avgLatencyMs": 155.6,
+      "medianSpeedMbps": 357
+    },
+    {
+      "rank": 14,
+      "prevRank": 11,
+      "change": "down",
+      "changeDelta": 3,
+      "isEditorialLocked": false,
+      "id": "lingmaoyun",
+      "name": "灵猫网络",
+      "englishName": "",
+      "affUrl": "https://vip02.civetaff.com/#/?code=hYsychWj",
+      "detailUrl": "/airports/lingmaoyun/",
+      "minMonthlyPrice": 25,
+      "minPlanTraffic": "150 GB/月",
+      "protocols": "Shadowsocks、VLESS",
+      "lineTypes": "全 IPLC 专线",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+      "nodeCount": "50 个节点",
+      "promoCode": "lingmao",
+      "promoDiscount": "8 折",
+      "hasSufficientData": true,
+      "score": 79.8,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 24,
+          "note": "品牌方提供 MiaoKo 测速记录"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 5,
+          "note": "平均延迟 153.2 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 15,
+          "note": "MiaoKo 中位速度约 626 Mbps"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 12,
+          "note": "最低月付 ¥25（150 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（50 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：Shadowsocks、VLESS"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 lingmao"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 4.5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "测速中位 626 Mbps · 均延 153.2ms",
+      "lastTestTime": "2026-07-19 17:24",
+      "nodeTestImg": null,
+      "timeWindow": "",
+      "networkPeriod": "",
+      "responseRate": null,
+      "avgLatencyMs": 153.2,
+      "medianSpeedMbps": 626
+    },
+    {
+      "rank": 15,
+      "prevRank": 12,
+      "change": "down",
+      "changeDelta": 3,
+      "isEditorialLocked": false,
+      "id": "shanyue",
+      "name": "闪跃",
+      "englishName": "FlashLeap",
+      "affUrl": "https://vip02.flashleapaff.com/#/?code=lD8lLXqy",
+      "detailUrl": "/airports/shanyue/",
+      "minMonthlyPrice": 24,
+      "minPlanTraffic": "150 GB/月",
+      "protocols": "VLESS",
+      "lineTypes": "全 IPLC 专线",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+      "nodeCount": "50 个节点",
+      "promoCode": "shanyue",
+      "promoDiscount": "8 折",
+      "hasSufficientData": true,
+      "score": 79.8,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 24,
+          "note": "品牌方提供 MiaoKo 测速记录"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 5,
+          "note": "平均延迟 158.2 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 15,
+          "note": "MiaoKo 中位速度约 619 Mbps"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 12,
+          "note": "最低月付 ¥24（150 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（50 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：VLESS"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 shanyue"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 4.5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "测速中位 619 Mbps · 均延 158.2ms",
+      "lastTestTime": "2026-07-18 21:18",
+      "nodeTestImg": null,
+      "timeWindow": "",
+      "networkPeriod": "",
+      "responseRate": null,
+      "avgLatencyMs": 158.2,
+      "medianSpeedMbps": 619
+    },
+    {
+      "rank": 16,
+      "prevRank": 15,
+      "change": "down",
+      "changeDelta": 1,
+      "isEditorialLocked": false,
+      "id": "tiziyun",
+      "name": "梯子云",
+      "englishName": "LadderCloud",
+      "affUrl": "https://tiziy01.ladderaff.com/#/?code=LGBPYVFE",
+      "detailUrl": "/airports/tiziyun/",
+      "minMonthlyPrice": 25,
+      "minPlanTraffic": "125 GB/月",
+      "protocols": "VLESS",
+      "lineTypes": "",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+      "nodeCount": "50 个节点",
+      "promoCode": "tzy888",
+      "promoDiscount": "",
+      "hasSufficientData": true,
+      "score": 76.3,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 29.4,
+          "note": "实测节点响应率 98%"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 10.6,
+          "note": "平均延迟 81.8 ms"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 0,
+          "note": "未含带宽吞吐测速"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 12,
+          "note": "最低月付 ¥25（125 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（50 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：VLESS"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 tzy888"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "已核验实测",
+      "networkStatus": "响应率 98% · 均延 81.8ms",
+      "lastTestTime": "2026-11-30 至 2026-12-02 之间，北京时间 14:00–15:00（中国测试）",
+      "nodeTestImg": "/images/node-tests/tiziyun.png",
+      "timeWindow": "14:00-15:00",
+      "networkPeriod": "下午办公网络平稳期 / 下午网络活跃期",
+      "responseRate": 98,
+      "avgLatencyMs": 81.8,
+      "medianSpeedMbps": null
+    },
+    {
+      "rank": 17,
+      "prevRank": 17,
+      "change": "same",
+      "changeDelta": 0,
+      "isEditorialLocked": false,
+      "id": "quanqiuyun",
+      "name": "全球云",
+      "englishName": "",
+      "affUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=DY5IJGU0",
+      "detailUrl": "/airports/quanqiuyun/",
+      "minMonthlyPrice": 20,
+      "minPlanTraffic": "120 GB/月",
+      "protocols": "VLESS、Shadowsocks",
+      "lineTypes": "BGP 智能优化 + 专线出口；轻量版为 IPLC 专线",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+      "nodeCount": "60 个节点",
+      "promoCode": "qq88",
+      "promoDiscount": "8 折",
+      "hasSufficientData": false,
+      "score": null,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 0,
+          "note": "暂无实测响应率"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 0,
+          "note": "暂无延迟实测"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 0,
+          "note": "未含带宽吞吐测速"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 13.5,
+          "note": "最低月付 ¥20（120 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（60 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：VLESS、Shadowsocks"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 qq88"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 3.5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "观察区（待补实测）",
+      "networkStatus": "资料已收录·待补充实测",
+      "lastTestTime": "2026-12-03",
+      "nodeTestImg": null,
+      "timeWindow": "",
+      "networkPeriod": "",
+      "responseRate": null,
+      "avgLatencyMs": null,
+      "medianSpeedMbps": null
+    },
+    {
+      "rank": 18,
+      "prevRank": 18,
+      "change": "same",
+      "changeDelta": 0,
+      "isEditorialLocked": false,
+      "id": "sogoyun",
+      "name": "Sogo云",
+      "englishName": "SOGO Cloud",
+      "affUrl": "https://wzjc.sogoyunaff.cc/#/?code=NVvbkIIM",
+      "detailUrl": "/airports/sogoyun/",
+      "minMonthlyPrice": 25,
+      "minPlanTraffic": "150 GB/月",
+      "protocols": "VLESS、Shadowsocks",
+      "lineTypes": "IEPL 专线 + 三网 BGP 优化",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，55 个节点",
+      "nodeCount": "55 个节点",
+      "promoCode": "SOGO10000",
+      "promoDiscount": "9 折",
+      "hasSufficientData": false,
+      "score": null,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 0,
+          "note": "暂无实测响应率"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 0,
+          "note": "暂无延迟实测"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 0,
+          "note": "未含带宽吞吐测速"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 12,
+          "note": "最低月付 ¥25（150 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（55 个节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：VLESS、Shadowsocks"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 SOGO10000"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 3.5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "观察区（待补实测）",
+      "networkStatus": "资料已收录·待补充实测",
+      "lastTestTime": "2026-12-03",
+      "nodeTestImg": null,
+      "timeWindow": "",
+      "networkPeriod": "",
+      "responseRate": null,
+      "avgLatencyMs": null,
+      "medianSpeedMbps": null
+    },
+    {
+      "rank": 19,
+      "prevRank": 19,
+      "change": "same",
+      "changeDelta": 0,
+      "isEditorialLocked": false,
+      "id": "guangsuyun",
+      "name": "光速云",
+      "englishName": "LightSpeed",
+      "affUrl": "https://eszqd.guangzssytt.cyou/#/?code=nnRRD56A",
+      "detailUrl": "/airports/guangsuyun/",
+      "minMonthlyPrice": 23,
+      "minPlanTraffic": "138 GB/月",
+      "protocols": "VLESS、Shadowsocks",
+      "lineTypes": "月付套餐为 IEPL 专线，轻量版为 IPLC 专线",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50+ 个节点",
+      "nodeCount": "",
+      "promoCode": "AMM",
+      "promoDiscount": "",
+      "hasSufficientData": false,
+      "score": null,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 0,
+          "note": "暂无实测响应率"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 0,
+          "note": "暂无延迟实测"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 0,
+          "note": "未含带宽吞吐测速"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 12,
+          "note": "最低月付 ¥23（138 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（多节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：VLESS、Shadowsocks"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 AMM"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 3.5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "观察区（待补实测）",
+      "networkStatus": "资料已收录·待补充实测",
+      "lastTestTime": "2026-12-03",
+      "nodeTestImg": null,
+      "timeWindow": "",
+      "networkPeriod": "",
+      "responseRate": null,
+      "avgLatencyMs": null,
+      "medianSpeedMbps": null
+    },
+    {
+      "rank": 20,
+      "prevRank": 20,
+      "change": "same",
+      "changeDelta": 0,
+      "isEditorialLocked": false,
+      "id": "xingdaomeng",
+      "name": "星岛梦",
+      "englishName": "StarDream",
+      "affUrl": "https://vip05.xdmaffvip.com/#/?code=hwCvKvoe",
+      "detailUrl": "/airports/xingdaomeng/",
+      "minMonthlyPrice": 25,
+      "minPlanTraffic": "150 GB/月",
+      "protocols": "Shadowsocks",
+      "lineTypes": "IEPL / IPLC 专线",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50+ 个节点",
+      "nodeCount": "",
+      "promoCode": "nmw888",
+      "promoDiscount": "9 折",
+      "hasSufficientData": false,
+      "score": null,
+      "scoreBreakdown": [
+        {
+          "key": "stability",
+          "label": "网络稳定性及连接成功率",
+          "weight": 30,
+          "score": 0,
+          "note": "暂无实测响应率"
+        },
+        {
+          "key": "latency",
+          "label": "节点延迟表现",
+          "weight": 15,
+          "score": 0,
+          "note": "暂无延迟实测"
+        },
+        {
+          "key": "speed",
+          "label": "实际下载速度表现",
+          "weight": 15,
+          "score": 0,
+          "note": "未含带宽吞吐测速"
+        },
+        {
+          "key": "value",
+          "label": "套餐性价比",
+          "weight": 15,
+          "score": 12,
+          "note": "最低月付 ¥25（150 GB/月）"
+        },
+        {
+          "key": "coverage",
+          "label": "节点及地区覆盖",
+          "weight": 10,
+          "score": 10,
+          "note": "覆盖 7 个地区（多节点）"
+        },
+        {
+          "key": "compatibility",
+          "label": "客户端与协议兼容性",
+          "weight": 5,
+          "score": 4.5,
+          "note": "协议：Shadowsocks"
+        },
+        {
+          "key": "service",
+          "label": "服务与维护表现",
+          "weight": 5,
+          "score": 4.8,
+          "note": "提供优惠码 nmw888"
+        },
+        {
+          "key": "freshness",
+          "label": "数据时效性及完整度",
+          "weight": 5,
+          "score": 3.5,
+          "note": "资料更新：2026-12-03"
+        }
+      ],
+      "dataStatus": "观察区（待补实测）",
+      "networkStatus": "资料已收录·待补充实测",
+      "lastTestTime": "2026-12-03",
+      "nodeTestImg": null,
+      "timeWindow": "",
+      "networkPeriod": "",
+      "responseRate": null,
+      "avgLatencyMs": null,
+      "medianSpeedMbps": null
+    }
+  ]
+}
